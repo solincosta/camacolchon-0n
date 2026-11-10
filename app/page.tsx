@@ -1,12 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Check, ChevronDown, Instagram, Menu, MessageCircle, Moon, Phone, ShieldCheck, Sparkles, Star, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Camera, Menu, MessageCircle, Moon, Phone, ShieldCheck, Sparkles, X } from 'lucide-react'
 
 const lines = [
-  { name: 'Brisa Caribeña', range: 'Esencial', image: '/linea_brisa_caribe.png', description: 'Frescura y suavidad para todos los días.' },
-  { name: 'Brisas de la Marina', range: 'Media', image: '/linea_brisas_marina.png', description: 'Confort equilibrado que se adapta a tu ritmo.' },
-  { name: 'Arrecife Real', range: 'Premium', image: '/linea_arrecife_real.png', description: 'La experiencia más sofisticada de descanso.' },
+  { name: 'Brisa Caribeña', range: 'Esencial', image: '/linea_brisa_caribe.jpeg', description: 'Frescura y suavidad para todos los días.' },
+  { name: 'Brisas de la Marina', range: 'Media', image: '/linea_brisas_marina.jpeg', description: 'Confort equilibrado que se adapta a tu ritmo.' },
+  { name: 'Arrecife Real', range: 'Premium', image: '/linea_arrecife_real.jpg', description: 'La experiencia más sofisticada de descanso.' },
 ]
 
 const options = {
@@ -35,7 +35,7 @@ export default function Page() {
   return (
     <main className="site-shell">
       <header className="topbar">
-        <button className="brand" onClick={() => navigate('Inicio')} aria-label="Ir a inicio"><span className="brand-mark">C</span><span>camacolchon</span></button>
+        <button className="brand" onClick={() => navigate('Inicio')} aria-label="Ir a inicio"><img className="brand-logo" src="/logo.png" alt="Camacolchon" /></button>
         <nav className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Navegación principal">
           {['Inicio', 'Líneas', 'Tecnología', 'Fabricación', 'Garantía', 'Contacto'].map((item) => <button key={item} className={activePage === item ? 'active' : ''} onClick={() => navigate(item)}>{item}</button>)}
         </nav>
@@ -68,7 +68,7 @@ export default function Page() {
 
       <section id="contacto" className="contact-section reveal"><div><p className="eyebrow">¿Hablamos?</p><h2>Tu próximo amanecer<br /><em>empieza con nosotros.</em></h2></div><div className="contact-actions"><p>Un asesor puede ayudarte a elegir el colchón perfecto para ti.</p><button className="button button-primary" onClick={whatsapp}><MessageCircle size={17} /> Escribir por WhatsApp</button><a href="tel:+573102808396"><Phone size={16} /> +57 310 280 8396</a></div></section>
 
-      <footer className="footer"><div className="footer-main"><div className="footer-brand"><button className="brand footer-logo" onClick={() => navigate('Inicio')}><span className="brand-mark">C</span><span>camacolchon</span></button><p>Descansa como mereces.<br />Despierta como quieres.</p><div className="socials"><a href="#instagram" aria-label="Instagram"><Instagram size={17} /></a><a href="#facebook" aria-label="Facebook">f</a><a href="#tiktok" aria-label="TikTok">♪</a></div></div><div><h4>Explora</h4><button onClick={() => navigate('Líneas')}>Líneas</button><button onClick={() => navigate('Tecnología')}>Tecnología</button><button onClick={() => navigate('Fabricación')}>Fabricación</button></div><div><h4>Ayuda</h4><button onClick={() => navigate('Garantía')}>Garantía</button><button onClick={() => navigate('Contacto')}>Contacto</button><button>Preguntas frecuentes</button></div><div><h4>Visítanos</h4><p>Calle 80 # 24-18<br />Bogotá, Colombia</p><a href="mailto:hola@camacolchon.co">hola@camacolchon.co</a></div></div><div className="footer-bottom"><span>© 2024 Camacolchon. Todos los derechos reservados.</span><span>Política de privacidad&nbsp;&nbsp;&nbsp; Términos y condiciones</span></div></footer>
+      <footer className="footer"><div className="footer-main"><div className="footer-brand"><button className="brand footer-logo" onClick={() => navigate('Inicio')}><img className="brand-logo" src="/logo.png" alt="Camacolchon" /></button><p>Descansa como mereces.<br />Despierta como quieres.</p><div className="socials"><a href="#instagram" aria-label="Instagram"><Camera size={17} /></a><a href="#facebook" aria-label="Facebook">f</a><a href="#tiktok" aria-label="TikTok">♪</a></div></div><div><h4>Explora</h4><button onClick={() => navigate('Líneas')}>Líneas</button><button onClick={() => navigate('Tecnología')}>Tecnología</button><button onClick={() => navigate('Fabricación')}>Fabricación</button></div><div><h4>Ayuda</h4><button onClick={() => navigate('Garantía')}>Garantía</button><button onClick={() => navigate('Contacto')}>Contacto</button><button>Preguntas frecuentes</button></div><div><h4>Visítanos</h4><p>Calle 80 # 24-18<br />Bogotá, Colombia</p><a href="mailto:hola@camacolchon.co">hola@camacolchon.co</a></div></div><div className="footer-bottom"><span>© 2024 Camacolchon. Todos los derechos reservados.</span><span>Política de privacidad&nbsp;&nbsp;&nbsp; Términos y condiciones</span></div></footer>
 
       {quoteOpen && <div className="modal-backdrop" onClick={() => setQuoteOpen(false)}><section className="quote-modal" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setQuoteOpen(false)} aria-label="Cerrar"><X /></button><div className="modal-intro"><p className="eyebrow">Diseña tu descanso</p><h2>Arma tu <em>colchón ideal.</em></h2><p>Cuéntanos cómo quieres sentirlo y te enviaremos una cotización personalizada.</p></div><div className="config-grid">{Object.entries(options).map(([key, values]) => <label key={key}><span>{key === 'measure' ? 'Medida' : key === 'structure' ? 'Estructura' : key === 'foam' ? 'Espuma' : key === 'casata' ? 'Capa de casata' : key === 'pillow' ? 'Pillow' : key === 'fabric' ? 'Tipo de tela' : 'Color'}</span><div className="select-wrap"><select value={config[key as keyof typeof config]} onChange={(event) => update(key as keyof typeof config, event.target.value)}>{values.map((value) => <option key={value}>{value}</option>)}</select><ChevronDown size={15} /></div></label>)}</div><div className="modal-footer"><div className="summary"><Check size={16} /><span>Tu configuración está lista<br /><small>Recibirás atención personalizada</small></span></div><button className="button button-primary" onClick={whatsapp}>Cotizar por WhatsApp <ArrowRight size={17} /></button></div></section></div>}
     </main>
