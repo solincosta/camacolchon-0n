@@ -4,6 +4,12 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.3.4",
+  "browserslist": [
+    "Chrome >= 100",
+    "Safari >= 15",
+    "Opera >= 86",
+    "Edge >= 100"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
